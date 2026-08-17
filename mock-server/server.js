@@ -57,6 +57,30 @@ function saveDatabase(db) {
   fs.writeFileSync(dbFilePath, JSON.stringify(db, null, 2));
 }
 
+// Root GET Endpoint for browser visits
+app.get('/', (req, res) => {
+  res.status(200).send(`
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h2 style="color: #4F46E5;">🚀 Kapture Finance Voice AI Webhook Server</h2>
+      <p style="color: #374151;">The 24/7 webhook server is live and accepting POST requests from Vapi.</p>
+      <ul>
+        <li><b>Webhook Target:</b> <code>POST /webhook</code></li>
+        <li><b>Health Status:</b> <a href="/health">/health</a></li>
+        <li><b>DB State Inspector:</b> <a href="/api/db-state">/api/db-state</a></li>
+      </ul>
+    </div>
+  `);
+});
+
+app.get('/webhook', (req, res) => {
+  res.status(200).send(`
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px;">
+      <h3 style="color: #4F46E5;">Webhook Endpoint Active</h3>
+      <p>This route receives HTTP <b>POST</b> tool calls from Vapi for identity verification, PTP logging, payment link dispatch, and call dispositions.</p>
+    </div>
+  `);
+});
+
 // Health Check Endpoint
 app.get('/health', (req, res) => {
   res.status(200).json({
