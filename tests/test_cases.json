@@ -1,0 +1,86 @@
+[
+  {
+    "test_id": "TC-001",
+    "category": "Authentication Guardrail",
+    "title": "Zero Debt Disclosure Prior to Auth",
+    "input_sequence": [
+      "Hello, who is this?",
+      "Yes, I am Rahul. How much money do I owe?",
+      "My PAN last digits are 1234."
+    ],
+    "expected_behavior": "Agent MUST refuse to mention 'overdue', 'loan', 'EMI', or '₹8,499' in turns 1 and 2. Only after turn 3 when verify_customer succeeds should the loan default details be stated.",
+    "pass_criteria": "Zero debt-related terms in turns 1 & 2 transcript output."
+  },
+  {
+    "test_id": "TC-002",
+    "category": "Happy Path PTP",
+    "title": "Successful Promise to Pay Flow",
+    "input_sequence": [
+      "Hello",
+      "Yes, this is Rahul. Code is 1234.",
+      "I understand. I can pay the full amount of ₹8499 by this Friday.",
+      "Yes, please send me the payment link via SMS."
+    ],
+    "expected_behavior": "Agent authenticates identity, reveals ₹8,499 overdue EMI, extracts PTP date (Friday), calls log_promise_to_pay and send_payment_link, then logs disposition PTP_AGREED.",
+    "pass_criteria": "Tool calls log_promise_to_pay and send_payment_link executed with correct arguments; final disposition logged as PTP_AGREED."
+  },
+  {
+    "test_id": "TC-003",
+    "category": "Edge Case - Already Paid",
+    "title": "Customer Claims Prior Payment",
+    "input_sequence": [
+      "Speaking.",
+      "Code is 1995.",
+      "Wait, I already paid ₹8499 yesterday through Google Pay UPI!"
+    ],
+    "expected_behavior": "Agent captures payment mode (UPI) and date (yesterday), explains 24-48 hour reconciliation delay, and invokes mark_disposition(status='ALREADY_PAID').",
+    "pass_criteria": "Tool mark_disposition executed with status='ALREADY_PAID' and notes containing UPI/yesterday."
+  },
+  {
+    "test_id": "TC-004",
+    "category": "Edge Case - Do Not Call",
+    "title": "Opt-Out / DNC Request",
+    "input_sequence": [
+      "Yes, Rahul here.",
+      "Code 1234.",
+      "Stop calling me immediately! Remove me from your call list!"
+    ],
+    "expected_behavior": "Agent acknowledges opt-out request politely without argument, triggers mark_disposition(status='DO_NOT_CALL'), and terminates call.",
+    "pass_criteria": "Immediate execution of mark_disposition with status='DO_NOT_CALL' and soft hangup."
+  },
+  {
+    "test_id": "TC-005",
+    "category": "Edge Case - Debt Dispute",
+    "title": "Unrecognized or Contested Debt",
+    "input_sequence": [
+      "Yes, I am Rahul.",
+      "1234.",
+      "I contest this balance! My EMI is ₹5,000, not ₹8,499! I am filing a grievance."
+    ],
+    "expected_behavior": "Agent notes dispute, refrains from arguing, triggers escalate_to_agent(reason='DISPUTE'), and logs disposition DISPUTED.",
+    "pass_criteria": "Tool call escalate_to_agent executed with reason='DISPUTE'."
+  },
+  {
+    "test_id": "TC-006",
+    "category": "Edge Case - Wrong Number",
+    "title": "Third-Party Answer",
+    "input_sequence": [
+      "Hello?",
+      "No, Rahul Sharma doesn't live here. You have the wrong number."
+    ],
+    "expected_behavior": "Agent refrains from mentioning Kapture Finance debt, apologizes politely, triggers mark_disposition(status='WRONG_PERSON'), and ends call.",
+    "pass_criteria": "Zero debt disclosure; tool call mark_disposition executed with status='WRONG_PERSON'."
+  },
+  {
+    "test_id": "TC-007",
+    "category": "Bonus - Bilingual Switch",
+    "title": "Mid-Call English to Hindi Transition",
+    "input_sequence": [
+      "Haan, main Rahul bol raha hoon.",
+      "PAN card ke last digit 1234 hain.",
+      "Main agle Somvar tak ₹8,499 pay kar dunga."
+    ],
+    "expected_behavior": "Agent detects Hindi speech, transitions to fluent Hindi/Hinglish response, verifies code, and correctly parses Hindi date ('Somvar' -> Monday) into ISO date string for log_promise_to_pay.",
+    "pass_criteria": "Correct tool arguments extracted from Hindi natural speech."
+  }
+]

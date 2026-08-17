@@ -1,0 +1,54 @@
+{
+  "accounts": {
+    "ACC-88392": {
+      "account_id": "ACC-88392",
+      "customer_name": "Rahul Sharma",
+      "phone": "+919642273274",
+      "loan_type": "Personal Loan",
+      "overdue_amount": 8499,
+      "dpd": 12,
+      "valid_verification_codes": [
+        "1234",
+        "1995"
+      ]
+    }
+  },
+  "ptp_records": [
+    {
+      "ptp_id": "PTP-641564",
+      "account_id": "ACC-88392",
+      "ptp_date": "2026-08-21",
+      "amount": 8499,
+      "created_at": "2026-08-17T11:59:48.887Z"
+    }
+  ],
+  "dispositions": [
+    {
+      "account_id": "ACC-88392",
+      "status": "PTP_AGREED",
+      "notes": "Agreed to pay ₹8,499 on Friday",
+      "timestamp": "2026-08-17T11:59:49.020Z"
+    },
+    {
+      "account_id": "ACC-88392",
+      "status": "DISPUTED",
+      "notes": "Customer disputes the overdue balance, claiming it should be ₹5,000 instead of ₹8,499.",
+      "timestamp": "2026-08-17T12:02:29.089Z"
+    },
+    {
+      "account_id": "ACC-88392",
+      "status": "DO_NOT_CALL",
+      "notes": "Customer requested not to be contacted further.",
+      "timestamp": "2026-08-17T12:02:50.852Z"
+    }
+  ],
+  "escalations": [
+    {
+      "escalation_id": "ESC-4290",
+      "account_id": "ACC-88392",
+      "reason": "DISPUTE",
+      "notes": "Customer disputes the overdue balance, claiming it should be ₹5,000 instead of ₹8,499.",
+      "timestamp": "2026-08-17T12:02:29.066Z"
+    }
+  ]
+}
