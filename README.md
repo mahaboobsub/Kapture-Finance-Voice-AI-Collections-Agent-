@@ -2,6 +2,13 @@
 
 An automated, compliant, outbound Voice AI agent for **Kapture Finance** built to handle routine debt collections calls for overdue personal loans. Maya authenticates customers, discloses default details safely, negotiates Promise-to-Pay (PTP) commitments, triggers instant payment link dispatches via webhooks, and handles edge cases (already paid, disputes, DNC requests, hardship) while maintaining strict **RBI Fair Practice Code** compliance.
 
+### 🌟 Live Production Deployment Status
+- **Vapi Assistant Status**: `Published` 🟢 (Production Ready)
+- **Published Assistant ID**: `9cf228ef-b533-4ead-ac22-96700b6cf257`
+- **Live Dashboard Link**: [https://dashboard.vapi.ai/assistants/9cf228ef-b533-4ead-ac22-96700b6cf257](https://dashboard.vapi.ai/assistants/9cf228ef-b533-4ead-ac22-96700b6cf257)
+- **Live 24/7 Webhook Server (Render)**: [https://kapture-voicebot-webhook.onrender.com/webhook](https://kapture-voicebot-webhook.onrender.com/webhook)
+- **GitHub Repository**: [https://github.com/mahaboobsub/Kapture-Finance-Voice-AI-Collections-Agent-](https://github.com/mahaboobsub/Kapture-Finance-Voice-AI-Collections-Agent-)
+
 ---
 
 ## 📁 Repository Structure
